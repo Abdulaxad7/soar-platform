@@ -1,0 +1,47 @@
+spring:
+  security:
+    jwt:
+      keys:
+        secret-key: ${JWT_KEYS_SECRET_KEY}
+      access-expiration: ${JWT_ACCESS_EXPIRATION}
+      refresh-expiration: ${JWT_REFRESH_EXPIRATION}  # 6 months for token expiration
+
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+    init:
+      path: schema/trigger.sql
+    process-update:
+      path: schema/procedure.sql
+    view:
+      path: schema/view.sql
+
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
+
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: ${RABBITMQ_PORT}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+
+    report-queue: ${RABBITMQ_REPORT_QUEUE}
+    report-exchange: ${RABBITMQ_REPORT_EXCHANGE}
+    report-routing: ${RABBITMQ_REPORT_ROUTING}
+
+server:
+  port: 8081

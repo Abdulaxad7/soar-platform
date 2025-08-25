@@ -1,0 +1,15 @@
+version: '3.9'
+services:
+  eureka-server:
+    build:
+      context: ./eureka-server
+      dockerfile: ./Dockerfile
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - microservices-net
+
+networks:
+  microservices-net:
+    external: true

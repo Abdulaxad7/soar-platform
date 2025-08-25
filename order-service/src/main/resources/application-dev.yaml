@@ -1,0 +1,49 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+    view:
+      path: schema/view.sql
+    init:
+      path: schema/trigger.sql
+    process-update:
+      path: schema/procedure.sql
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
+
+  rest:
+    inventory-service-product-verifier: ${PRODUCT_VERIFIER_URL}
+
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST}
+    port: ${RABBITMQ_PORT}
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
+    stock-reserved-queue: ${RABBITMQ_STOCK_RESERVED_QUEUE}
+    stock-insufficient-queue: ${RABBITMQ_STOCK_INSUFFICIENT_QUEUE}
+    report-queue: ${RABBITMQ_REPORT_QUEUE}
+
+    stock-reserved-routing: ${RABBITMQ_RESERVED_ROUTING}
+    stock-insufficient-routing: ${RABBITMQ_INSUFFICIENT_ROUTING}
+    report-exchange: ${RABBITMQ_REPORT_EXCHANGE}
+
+    order-exchange: ${RABBITMQ_ORDER_EXCHANGE}
+    inventory-exchange: ${RABBITMQ_INVENTORY_EXCHANGE}
+    report-routing: ${RABBITMQ_REPORT_ROUTING}
+
+server:
+  port: 8082

@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    run:  api-gateway
+  name:  api-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name:  api-gateway
+  template:
+    metadata:
+      labels:
+        name:  api-gateway
+    spec:
+      containers:
+        - env:
+            - name: spring.application.name
+              value: account-balance-service
+            - name: server.port
+              value: "8080"
+            - name: spring.rabbitmq.host
+              value: rabbitmq
+            - name: spring.rabbitmq.stream.host
+              value: rabbitmq
+            - name: spring_rabbitmq_username
+              valueFrom:
+                secretKeyRef:
+                  name: rabbitmq-default-user
+                  key: username
+            - name: spring.rabbitmq.password
+              valueFrom:
+                secretKeyRef:
+                  name: rabbitmq-default-user
+                  key: password
+            - name: spring.profiles.active
+              value: "valKey,stream"
+            - name: spring.data.redis.host
+              value: "valkey-master"
+            - name: spring.data.redis.password
+              valueFrom:
+                secretKeyRef:
+                  name: valkey
+                  key: valkey-password
+            - name: spring.data.redis.client-name
+              value: "api-gateway"
+          image: api-gateway-api-gateway:latest
+          name: api-gateway
+          imagePullPolicy: IfNotPresent

@@ -1,0 +1,75 @@
+services:
+  order-postgres:
+    build:
+      context: ../pg_cron
+      dockerfile: Dockerfile
+    container_name: order-postgres
+    ports:
+      - "5435:5432"
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME}
+      POSTGRES_USER: ${DATABASE_USERNAME}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./src/main/resources/schema/init-cron.sql:/docker-entrypoint-initdb.d/init-cron.sql:ro
+    networks:
+      - bridge-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+#  order-service:
+#    build:
+#      context: .
+#      dockerfile: Dockerfile
+#    container_name: order-service
+#    ports:
+#      - "8082:8082"
+#    environment:
+#      DATABASE_HOST: ${DATABASE_HOST}
+#      DATABASE_PORT: ${DATABASE_PORT}
+#      DATABASE_NAME: ${DATABASE_NAME}
+#      DATABASE_USERNAME: ${DATABASE_USERNAME}
+#      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+#      DATABASE_URL: ${DATABASE_URL}
+#
+#      REDIS_HOST: ${REDIS_HOST}
+#      REDIS_PORT: ${REDIS_PORT}
+#
+#      PRODUCT_VERIFIER_URL: ${PRODUCT_VERIFIER_URL}
+#
+#      RABBITMQ_HOST: ${RABBITMQ_HOST}
+#      RABBITMQ_PORT: ${RABBITMQ_PORT}
+#      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME}
+#      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+#
+#      RABBITMQ_STOCK_RESERVED_QUEUE: ${RABBITMQ_STOCK_RESERVED_QUEUE}
+#      RABBITMQ_STOCK_INSUFFICIENT_QUEUE: ${RABBITMQ_STOCK_INSUFFICIENT_QUEUE}
+#      RABBITMQ_REPORT_QUEUE: ${RABBITMQ_REPORT_QUEUE}
+#
+#      RABBITMQ_INSUFFICIENT_ROUTING: ${RABBITMQ_INSUFFICIENT_ROUTING}
+#      RABBITMQ_RESERVED_ROUTING: ${RABBITMQ_RESERVED_ROUTING}
+#      RABBITMQ_REPORT_ROUTING: ${RABBITMQ_REPORT_ROUTING}
+#
+#      RABBITMQ_ORDER_EXCHANGE: ${RABBITMQ_ORDER_EXCHANGE}
+#      RABBITMQ_INVENTORY_EXCHANGE: ${RABBITMQ_INVENTORY_EXCHANGE}
+#      RABBITMQ_REPORT_EXCHANGE: ${RABBITMQ_REPORT_EXCHANGE}
+#
+#    networks:
+#      - bridge-network
+#
+#    depends_on:
+#      order-postgres:
+#        condition: service_healthy
+
+networks:
+  bridge-network:
+    driver: bridge
+
+volumes:
+  db_data:
+    driver: local

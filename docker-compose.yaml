@@ -1,0 +1,5 @@
+include:
+  - auth-service/docker-compose.yaml
+  - order-service/docker-compose.yaml
+  - inventory-service/docker-compose.yaml
+  - report-service/docker-compose.yaml

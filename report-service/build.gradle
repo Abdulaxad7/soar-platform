@@ -1,0 +1,92 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.4'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'uz.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+ext{
+    springBootVersion = '3.3.1'
+    postgresqlVersion = '42.7.3'
+    jjwtVersion = '0.12.5'
+    lombokVersion = '1.18.32'
+    mapstructVersion = '1.5.5.Final'
+    springdocOpenapiVersion = '2.5.0'
+    embeddedRedisVersion = '0.6'
+    lombokMapstructBindingVersion = '0.2.0'
+    javaDotenvVersion = '5.2.2'
+    h2Version = '2.2.224'
+    junitLauncherVersion = '1.11.0'
+
+    set('springCloudVersion', "2023.0.6")
+    springCloudVersion = "2025.0.0"
+
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-amqp'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    implementation group: 'io.github.cdimascio', name: 'java-dotenv', version: javaDotenvVersion
+
+    implementation 'org.jboss.logging:jboss-logging:3.6.1.Final'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.cloud:spring-cloud-starter-netflix-eureka-client'
+
+    implementation  'org.springframework.boot:spring-boot-security-starter:0.0.1'
+
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+    implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+    annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+
+
+    implementation group: 'com.clickhouse', name: 'clickhouse-jdbc', version: '0.9.0'
+
+    implementation group: 'org.lz4', name: 'lz4-java', version: '1.8.0'
+
+
+    compileOnly 'org.projectlombok:lombok'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    runtimeOnly 'org.postgresql:postgresql'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.5'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.5'
+
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.amqp:spring-rabbit-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:$springCloudVersion"
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

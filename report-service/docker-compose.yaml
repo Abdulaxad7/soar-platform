@@ -1,0 +1,30 @@
+services:
+  report-postgres:
+    build:
+      context: ../pg_cron
+      dockerfile: Dockerfile
+    container_name: report-postgres
+    ports:
+      - "5437:5432"
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME}
+      POSTGRES_USER: ${DATABASE_USERNAME}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+    networks:
+      - bridge-network
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+networks:
+  bridge-network:
+    driver: bridge
+
+volumes:
+  db_data:
+    driver: local

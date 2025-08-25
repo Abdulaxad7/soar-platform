@@ -1,0 +1,5 @@
+org.springframework.boot.security.JwtAuthenticationFilter
+org.springframework.boot.service.impl.JwtAuthenticationEntryPointImpl
+org.springframework.boot.configuration.SpringSecurity
+org.springframework.boot.configuration.redis.RedisConfiguration
+org.springframework.boot.service.impl.RedisTokenServiceImpl
